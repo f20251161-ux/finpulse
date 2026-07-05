@@ -1,4 +1,7 @@
 import yfinance as yf
+from database import save_stock_data
+from datetime import date
+
 tickers = [
     "RELIANCE.NS",    # Energy / Conglomerate
     "TCS.NS",         # IT
@@ -21,9 +24,21 @@ tickers = [
     "TRENT.NS",       # Retail
     "EICHERMOT.NS"    # Automobile
 ]
+today = date.today().isoformat()
 for ticker in tickers:
     stock=yf.Ticker(ticker)
     info=stock.info
+
+    save_stock_data(
+    ticker,
+    info.get("longName"),
+    info.get("sector"),
+    "2026-07-05",
+    info.get("currentPrice"),
+    info.get("marketCap"),
+    info.get("trailingPE"),
+    info.get("trailingEps")
+)
 
     print(f"Company: {info.get('longName')}")
     print(f"Current Price: {info.get('currentPrice')}")
