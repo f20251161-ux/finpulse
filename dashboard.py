@@ -1,6 +1,5 @@
 import streamlit as st
 import requests
-import subprocess
 
 st.set_page_config(
     page_title="FinPulse",
@@ -11,16 +10,9 @@ st.set_page_config(
 st.title("📈 FinPulse")
 st.subheader("Indian Stock Market Dashboard")
 if st.button("Refresh Data"):
-    with st.spinner("Fetching latest market data..."):
-        subprocess.run(
-            ["python", "fetch_data.py"],
-            check=True
-        )
-
-    st.success("Market data updated!")
     st.rerun()
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://finpulse-eezu.onrender.com"
 
 
 def format_market_cap(value):
