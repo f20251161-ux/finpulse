@@ -15,19 +15,6 @@ def market_summary():
     return data
 
 
-def stock_history(ticker: str):
-    data = get_stock_history(ticker)
-
-    if not data:
-        return {"message": "Stock not found"}
-
-    return [
-        {
-            "date": row[0],
-            "price": row[1]
-        }
-        for row in data
-    ]
 
 
 @app.get("/stocks/{ticker}")
